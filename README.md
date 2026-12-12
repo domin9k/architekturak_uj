@@ -1,3 +1,3 @@
 # architekturak_uj
 
-Architektórák viozsgatematika szerinti kidolgozásra
+Architektúrák viozsgatematika szerinti kidolgozásra
