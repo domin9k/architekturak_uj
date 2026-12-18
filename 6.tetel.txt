@@ -1,0 +1,189 @@
+6. TÉTEL – ARCHITEKTÚRÁK OSZTÁLYOZÁSA OPERANDUS TÍPUSOK SZERINT
+
+Tétel (Adatok, 1.): Architektúrák osztályozása operandus típusok szerint. Operandus típusok: az akkumulátor, az operatív tár, a regiszter, a verem-tároló és az immediate operandus.
+
+======================================================================
+MEGJEGYZÉS A WORDBE MÁSOLÁSHOZ
+- A [KÉP …] sorok helyére szúrd be a megadott képet (Beszúrás → Képek → Ez az eszköz). A képek helye: anyagok\abrak\
+- A >>> TÁBLÁZAT <<< és >>> TÁBLÁZAT VÉGE <<< közötti sorokban az oszlopokat tabulátor választja el. Wordben jelöld ki ezeket a sorokat → Beszúrás → Táblázat → Szöveg átalakítása táblázattá (elválasztó: tabulátor).
+- A „Kép alá:” kezdetű sorokat képaláírásnak szántam (dőlt betűvel érdemes formázni).
+- Ezt a megjegyzés-blokkot a végén töröld ki.
+======================================================================
+
+
+1. ALAPFOGALMAK
+
+Adattér
+Az adattér az a tér, amely az adatokat úgy tárolja, hogy azok láthatók a processzor számára, vagyis a processzor közvetlenül manipulálhatja őket. Két része van:
+• Memóriatér – külön lapkán található (operatív tár); nagy, de lassú.
+• Regisztertér – a processzor lapkáján helyezkedik el; kicsi, gyors, de drága erőforrás.
+
+[KÉP 1: anyagok\abrak\adatter_piramis.png]
+Kép alá: Adattér piramis: felfelé haladva gyorsabb, kisebb és drágább a tár. A regiszter operandus a csúcson van, a memória (operatív tár) operandus lejjebb.
+
+Operandus és operandus típus
+• Operandus: az az adat, amelyen az utasítás a műveletet végzi (forrás operandus), illetve ahová az eredmény kerül (cél operandus).
+• Operandus típus: azt mondja meg, melyik adattérből származik az operandus, illetve melyikbe kerül az eredmény.
+• Két operandus akkor azonos típusú, ha ugyanabból az adattérből vettük őket, vagy ugyanabba az adattérbe tesszük őket.
+• A felhasználó szempontjából az lenne az ideális, ha operandusként tetszőleges adatteret megadhatna – ez azonban a gyakorlatban nem hatékony (lásd 4. pont).
+
+Helye az adatmanipulációs fában
+Az ISA-szintű tervezés módszertana az adatmanipulációs fa (DMT), amelynek szintjei:
+Adattípusok → Műveletek → Operandus típusok → Címzési módok → Kódok
+Az operandus típus tehát a művelet kiválasztása után következő tervezési döntés (pl. egy lebegőpontos szorzás rrr, rmr vagy mmm formában legyen-e elérhető).
+
+[KÉP 2: anyagok\abrak\adatmanipulacios_fa.png]
+Kép alá: Adatmanipulációs fa (DMT): az FP4 adattípus szorzás (*) műveleténél az operandus típus szinten választható rrr, rmr vagy mmm.
+
+
+2. AZ OPERANDUS TÍPUSOK
+
+Jelölések: a = akkumulátor, m = memória (operatív tár), r = regiszter, s = stack (verem), i = immediate (literál).
+
+[KÉP 3: anyagok\abrak\regiszterek_tipusai.png]
+Kép alá: Egyszerű regiszterstruktúrák: akkumulátor → akkumulátor dedikált kiterjesztő regiszterekkel → általános célú (közvetlenül elérhető) regiszterkészlet → verem (LIFO regiszterek).
+
+2.1 Akkumulátor (a)
+• A processzorban, közvetlenül az ALU mellett helyezkedik el.
+• Gyors elérésű.
+• Csak egy van belőle, ezért nem kell címezni (implicit operandus) → rövid utasítás.
+• Hátrány: szűk keresztmetszetet okoz – minden adat rajta keresztül áramlik, sok a plusz adatmozgatás (eredmény lementése, új operandus betöltése).
+• Történeti háttér: a korai (Neumann-féle) gépekben csak egyetlen akkumulátor volt, ahol a halmozott összeg képződött, ill. ahonnan az egyik operandust vették. Mivel pl. az osztásnak két eredménye van (hányados + maradék), hamar kiegészítették dedikált (hányados- / kiterjesztés-) regiszterekkel (50-es, korai 60-as évek).
+
+2.2 Operatív tár / memória (m)
+• A memória operandus helye az operatív tár.
+• Tág lehetőségek, nagy kapacitás.
+• Hátrányok:
+   – nagyon lassú elérésű (külön lapkán van, buszon keresztül érhető el),
+   – a nagy kapacitás miatt hosszú címmel rendelkezik → hosszú utasítások.
+
+2.3 Regiszter – általános célú regiszterkészlet (r)
+• A processzor lapkáján található.
+• Gyors elérésű, rövid címmel rendelkezik (kevés regiszter → kevés címbit).
+• Lehetővé teszi, hogy a gyakran használt változókat állandóan regiszterben tartsuk, és minél több műveletet a gyors regisztereken végezzünk → jelentős teljesítménynövekedés.
+• Hátrány: a regiszterek száma korlátozott, mert drága (chipterület).
+• A 60-as, 70-es évek fő fejlődési iránya; a mai RISC gépek alapja.
+
+2.4 Verem-tároló / stack (s)
+• Lehet a processzor lapkáján (ekkor gyors elérésű) vagy a memóriában.
+• LIFO szervezésű; a processzor csak a verem tetejét látja.
+• Előnyök:
+   – a stack operandust használó utasítás rövid, mert nem igényel címzést,
+   – a kifejezések értéke könnyen kiértékelhető (fordított lengyel jelölés),
+   – eljáráshívásnál paraméterátadásra és eredménytárolásra használható,
+   – megszakításkor a programállapot (status) megőrzésére használható.
+• Hátrányok (korlátok):
+   – az adatok csak szekvenciálisan érhetők el,
+   – nincs közvetlen elérés → szűk keresztmetszet.
+
+2.5 Immediate operandus / literál (i)
+• Az operandus értéke magában az utasításban helyezkedik el.
+• Gyors elérésű, mert az utasítással együtt bekerül a processzorba (nincs külön memória-hozzáférés).
+• Tulajdonképpen egy konstans érték, amely csak a program módosításával változtatható.
+• Csak forrás operandus lehet, célként nem használható (eredményt nem lehet bele írni).
+
+Az operandusok fizikai helye a CPU-ban
+
+[KÉP 4: anyagok\abrak\szekvencialis_vegrehajtas.png]
+Kép alá: Az akkumulátor (AC) közvetlenül az ALU mellett van, az általános célú regiszterek a CPU-n belül, a memória operandus pedig a RAM-ból az MAR (cím) és MDR (adat) regisztereken keresztül érhető el. Az immediate operandus az utasítással együtt az IR-be kerül.
+
+Összefoglaló táblázat
+
+>>> TÁBLÁZAT <<<
+Operandus típus	Elhelyezkedés	Elérés	Címzés / cím hossza	Fő hátrány
+Akkumulátor (a)	processzor, ALU mellett	nagyon gyors	nem kell címezni (implicit)	csak egy van → szűk keresztmetszet
+Memória (m)	operatív tár (külön lapka)	lassú	hosszú cím	lassú, hosszú utasítások
+Regiszter (r)	processzor lapkája	gyors	rövid cím	kevés van belőle, drága
+Verem (s)	processzor lapkája / memória	gyors (ha lapkán)	nem kell címezni	csak a teteje látszik, szekvenciális
+Immediate (i)	magában az utasításban	gyors	–	konstans, csak forrás lehet
+>>> TÁBLÁZAT VÉGE <<<
+
+
+3. ARCHITEKTÚRÁK OSZTÁLYOZÁSA OPERANDUS TÍPUSOK SZERINT
+
+Az architektúrákat aszerint osztályozzuk, hogy az adatmanipuláló (pl. aritmetikai) utasítások milyen típusú operandusokkal dolgoznak.
+
+[KÉP 5: anyagok\abrak\architekturak_osztalyozasa.png]
+Kép alá: Architektúrák osztályozása operandus típusok szerint.
+
+• Szabályos architektúra: egy adott (fő) operandus típusra épül. Fajtái:
+   – Akkumulátor: akku-regiszter (ara, raa) és akku-memória (ama, maa)
+   – Memória: 2 címes (m1m2m2, m2m1m2) és 3 címes (m3m1m2)
+   – Regiszter: 2 címes (r1r1r2, r2r1r2) és 3 címes (r3r1r2)
+   – Stack
+• Vegyes architektúra: több operandus típust is megenged, különféle kombinációkban (pl. rr, rm, mr, ri …). Példa: IBM 360/370, Intel x86.
+
+3.1 Akkumulátor alapú architektúrák
+• Utasításformátumok: aam, ama, aar, ara (az egyik forrás és a cél is az akkumulátor, a másik operandus memóriában vagy regiszterben van).
+• Alcsoportok: akku-regiszter (ara, raa) és akku-memória (ama, maa).
+• Nagyon gyorsak, rövid utasításokkal dolgoznak, de az akkumulátor szűk keresztmetszet.
+• Ma már nem aktuálisak, mert a szükséges adatáramlás nem hatékony.
+
+3.2 Memória alapú architektúrák
+• Utasításformátum: mmm (2 címes: az eredmény az egyik forrás helyére kerül; 3 címes: külön célcím).
+• Előny: széles elérési teret biztosítanak (bármely memóriaadat közvetlenül operandus lehet).
+• Két kritikus hátrány:
+   1. alacsony teljesítmény, mert a memóriához való hozzáférés lassú,
+   2. alacsony hatékonyság, mert túl hosszú utasításokat igényelnek (több hosszú memóriacím) → túlságosan memóriaigényesek.
+
+3.3 Regiszter alapú (LOAD/STORE) architektúrák
+• Minden adatmanipulációnál rrr utasításformátumot biztosítanak – minden művelet a regisztertérben zajlik → gyors műveletvégzés, nagy teljesítmény.
+• A memóriát kizárólag a LOAD (memória → regiszter) és STORE (regiszter → memória) utasítások érik el; ezek rm típusúak.
+• 2 címes (r1r1r2 – az eredmény felülírja az egyik forrást) és 3 címes (r3r1r2 – külön célregiszter) változat.
+• A RISC architektúrák (a jelenleg legmodernebbnek tartott osztály) leginkább ezen az elven működnek (pl. ARM, MIPS, RISC-V).
+
+[KÉP 6: anyagok\abrak\load_store.png]
+Kép alá: LOAD/STORE architektúra: a processzor (P) csak a regisztertérrel dolgozik, a memóriatér és a regisztertér között a LOAD és STORE utasítások mozgatják az adatot.
+
+3.4 Stack architektúrák
+• Utasításformátum: sss – mindkét forrás a verem tetejéről jön, az eredmény a verem tetejére kerül.
+• Előnyök: rövid, címzés nélküli utasítások; egyszerű kifejezés-kiértékelés; eljáráshívás és megszakítás támogatása.
+• Előnyeik ellenére sohasem váltak fő iránnyá, mert a processzor csak a verem tetejét látja → az operandusok elérése kötött és szekvenciális.
+• Példák: HP-kalkulátorok, Burroughs B5000, ill. virtuális gépek (Java VM, .NET CLR).
+
+
+4. UTASÍTÁSTÍPUSOK A TERVEZÉSI TÉRBEN
+
+A 3 címes diadikus (kétoperandusú) műveletek összes lehetséges operandus-kombinációja:
+
+{a, m, r, s, i} × {m, r, s, i} × {a, m, r, s}
+
+>>> TÁBLÁZAT <<<
+Operandus	Lehetséges típusok
+1. (forrás) operandus	a, m, r, s, i
+2. (forrás) operandus	m, r, s, i
+Cél operandus	a, m, r, s (immediate nem lehet cél!)
+>>> TÁBLÁZAT VÉGE <<<
+
+Az absztrakt architektúrának specifikálnia kell:
+• minden művelet esetén, mely utasítástípusok lehetségesek, és
+• minden operandus esetén, mely operandus típusok megengedettek.
+
+Felhasználói szempontból az lenne az ideális, ha minden kombináció elérhető lenne, de ez
+• helyfoglalás szempontjából kedvezőtlen (túl nagy kódteret, sok műveleti kódot igényelne), és
+• hatékonyság szempontjából sem előnyös (bonyolult dekódolás, változó hosszúságú utasítások).
+
+Ezért a valós architektúrák csak egy részhalmazt valósítanak meg (pl. RISC: rrr + rm LOAD/STORE + ri).
+
+
+5. SZEMLÉLTETŐ PÉLDA: C = A + B KÜLÖNBÖZŐ ARCHITEKTÚRÁKON
+
+>>> TÁBLÁZAT <<<
+Akkumulátor	Memória (3 címes)	Regiszter (LOAD/STORE)	Stack
+LOAD A	ADD C, A, B	LOAD R1, A	PUSH A
+ADD B		LOAD R2, B	PUSH B
+STORE C		ADD R3, R1, R2	ADD
+		STORE C, R3	POP C
+3 rövid utasítás, minden az akkun át	1 utasítás, de 3 hosszú memóriacím és 3 lassú memóriaelérés	több utasítás, de a művelet gyors, az eredmények regiszterben újra felhasználhatók	rövid, címzés nélküli ADD, de csak a verem tetején dolgozik
+>>> TÁBLÁZAT VÉGE <<<
+
+
+6. ÖSSZEGZÉS (VIZSGÁRA)
+
+• Az operandus típus azt adja meg, melyik adattérből jön az operandus: akkumulátor, memória, regiszter, verem, immediate.
+• Az architektúrák ennek alapján: szabályos (akkumulátor, memória, regiszter, stack) és vegyes (IBM 360/370, Intel).
+• Akkumulátoros: gyors, de szűk keresztmetszet – elavult.
+• Memória alapú (mmm): rugalmas, de lassú és hosszú utasítások.
+• Regiszteres / LOAD-STORE (rrr + rm): nagy teljesítmény – a modern RISC alapja.
+• Stack (sss): rövid utasítások, de csak a verem teteje érhető el – sosem lett fő irány.
+• Minden kombináció megvalósítása ({a,m,r,s,i} × {m,r,s,i} × {a,m,r,s}) túl nagy kódteret igényelne és nem hatékony, ezért csak részhalmaza valósul meg.
