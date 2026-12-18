@@ -20,6 +20,10 @@ Az operandusokat akkor tartjuk ugyanazon típusúnak, ha ugyanabból az adattér
 | **Verem-tároló (stack)** | s | Lehet a processzor lapkáján, ekkor gyors elérésű. Csak a tetejét látjuk, ez szűk keresztmetszet. |
 | **Literál (immediate)** | i | Gyors elérésű, mert az utasításban helyezkedik el. Konstans érték, csak programmódosítással változtatható. |
 
+![Szekvenciális utasításvégrehajtás](figs/szekvencialis_vegrehajtas.png)
+
+*Az operandusok helye a gépben: az akkumulátor (AC) közvetlenül az ALU mellett, az általános célú regiszterek a CPU-n belül, az operatív tár (RAM) külön lapkán (a MAR és MDR regisztereken keresztül érhető el), az immediate operandus pedig az utasítással együtt az IR-be kerül.*
+
 ### Utasítástípusok a tervezési térben
 
 A 3-címes diadikus műveletek lehetséges kombinációi:
@@ -30,6 +34,10 @@ A 3-címes diadikus műveletek lehetséges kombinációi:
 ```
 
 Az absztrakt architektúrának minden művelethez meg kell adnia, hogy mely utasítástípusok lehetségesek, és minden operandushoz, hogy mely operandus típusok lehetségesek. Az összes változat biztosítása nem előnyös: túl nagy kódteret igényelne, és hatékonyság szempontjából sem jó.
+
+![Adatmanipulációs fa](figs/adatmanipulacios_fa.png)
+
+*Adatmanipulációs fa (DMT): az ISA szintű tervezés módszertana (Adattípusok → Műveletek → Operandus típusok [pl. rrr, rmr, mmm] → Címzési módok → Kódok).*
 
 ### Az architektúrák osztályozása
 
@@ -106,6 +114,10 @@ A regisztertér kisebb és gyorsabb, de drágább erőforrás, mint a memória.
 - Célja a fontos lokális változók és az ideiglenes eredmények tárolása, ezért általános célú regisztereknek nevezik őket.
 - Nagy teljesítmény alatt a gyors elérést értjük (az igény és a művelet befejeződése között eltelt idő).
 - A regisztertér általában nem része a címtérnek, a címzése külön történik.
+
+![CPU logikai felépítése](figs/cpu_logikai_felepitese.png)
+
+*A memóriatér és a regisztertér kapcsolata a CPU-val: az operatív tár (RAM) külön lapkán, cím-, adat- és vezérlőbuszon keresztül érhető el, míg a regiszterek a CPU-n belül közvetlenül kapcsolódnak az ALU-hoz.*
 
 **A regisztertér fajtái:**
 1. egyszerű regiszterkészlet,
