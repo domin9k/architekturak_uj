@@ -1,7 +1,6 @@
 # Számítógép architektúrák alapjai – Adatok (5 tétel)
 
 > Forrás: a tételsor és az Archi_merged.pdf előadásanyag (Dr. Seebauer Márta anyagából), az ábrák a Fontos_abrak.pdf-ből.
-> Az `adatok_abrak/` mappának a `.md` fájl mellett kell lennie, hogy a képek megjelenjenek.
 
 ---
 
@@ -89,7 +88,7 @@ Az adattér elvben két különböző típusú térből áll:
 
 A regisztertér kisebb és gyorsabb, de drágább erőforrás, mint a memória.
 
-![Adattér piramis](adatok_abrak/adatter_piramis.png)
+![Adattér piramis](figs/adatter_piramis.png)
 
 *Az adattér piramis: felül a regiszter (leggyorsabb, legkisebb, legdrágább), alatta cache, operatív tár, háttértároló, legalul az archiváló eszköz.*
 
@@ -115,7 +114,7 @@ A regisztertér kisebb és gyorsabb, de drágább erőforrás, mint a memória.
 
 ### Egyszerű regiszterkészlet
 
-![Regiszterek típusai](adatok_abrak/regiszterek_tipusai.png)
+![Regiszterek típusai](figs/regiszterek_tipusai.png)
 
 **a) Egyetlen akkumulátorral rendelkező architektúrák**
 - A korai gépekben, így az eredeti Neumann-féle tervben is csak egy akkumulátor volt.
@@ -239,7 +238,7 @@ BCD
 - Alul két összeadó (Σ/2 blokkok) adja hozzá a 0110 korrekciót, ez adja az X₃X₂X₁X₀ eredményt.
 - A megvalósítás lehet dedikált vagy univerzális műveletvégző egység. Az átvitel gyorsabb terjedéséhez itt is használnak CLA-t.
 
-![BCD összeadó](adatok_abrak/bcd_osszeado.png)
+![BCD összeadó](figs/bcd_osszeado.png)
 
 ### BCD aritmetika értékelése
 
