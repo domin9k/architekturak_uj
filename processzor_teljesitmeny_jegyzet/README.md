@@ -1,6 +1,6 @@
 # A processzor teljesítménye és teljesítménynövelés
 
-Ez a jegyzet az **Óbudai Egyetem Alba Regia Kar (Mérnöki Intézet)** *A processzor teljesítménye* című előadásanyaga alapján készült[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span). Összefoglalja a legfontosabb fogalmakat, képleteket, architektúrákat és párhuzamosítási elveket[span_2](start_span)[span_2](end_span).
+Ez a jegyzet az **Óbudai Egyetem Alba Regia Kar (Mérnöki Intézet)** *A processzor teljesítménye* című előadásanyaga alapján készült. Összefoglalja a legfontosabb fogalmakat, képleteket, architektúrákat és párhuzamosítási elveket.
 
 ---
 
